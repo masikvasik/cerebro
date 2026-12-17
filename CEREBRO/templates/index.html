@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#eaf5fb" />
+  <meta name="description" content="CEREBRO — тренируй память, внимание и мышление каждый день." />
+  <title>CEREBRO — тренируй свой интеллект</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/static/icon.svg" />
+  <link rel="apple-touch-icon" href="/static/icon-192.png" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <button id="btn-back" class="btn-header hidden" type="button" aria-label="Назад">← <span>Назад</span></button>
+      <a class="brand" href="/" aria-label="CEREBRO — главная">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 7c-5-5-14-1-13 7-7 2-7 12-1 15-2 7 5 13 12 9l2-2V9Zm0 0c5-5 14-1 13 7 7 2 7 12 1 15 2 7-5 13-12 9l-2-2V9Z"/><path d="M16 14l8 6 8-6M12 27l12-7 12 7M17 36l7-7 7 7M24 9v27"/></svg></span>
+        <span class="brand-word">CEREBRO<span class="brand-dot">.</span><small>TRAIN YOUR MIND</small></span>
+      </a>
+      <div class="header-actions"><span id="sync-status" class="online-indicator"><i></i><span id="sync-status-text">Проверка синхронизации…</span></span><button id="btn-help" class="btn-header help-button" type="button">? <span>Помощь</span></button></div>
+      <h1 id="header-title" class="header-title">CEREBRO</h1>
+    </header>
+
+    <main id="screen-home" class="screen active">
+      <section class="hero-panel">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL BRAIN TRAINER</span>
+          <h1>Твой разум.<br/><em>Твои возможности.</em></h1>
+          <p class="hero-subtitle">Train your mind. Discover your potential.</p>
+          <p class="hero-description">Небольшая тренировка сегодня — более ясное мышление завтра. Выбирай направление и развивайся в своём темпе.</p>
+          <button id="btn-start-training" class="btn-primary btn-large" type="button"><span>Начать тренировку</span><b>↗</b></button>
+        </div>
+        <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="brain-glow"></div><div class="brain-symbol">✳</div><span class="orbit-label label-top">FOCUS</span><span class="orbit-label label-bottom">THINK · LEARN · GROW</span></div>
+        <div class="hero-index">01 <span>/ 03</span></div>
+      </section>
+
+      <section class="stats-grid" aria-label="Ваша статистика">
+        <article class="stat-card stat-streak"><div class="stat-icon">↗</div><span class="stat-label">Серия занятий</span><strong id="streak-value" class="stat-value">0 дней</strong><span class="stat-foot">Продолжай в том же духе</span></article>
+        <article class="stat-card"><div class="stat-icon">◎</div><span class="stat-label">Твой уровень</span><strong class="stat-value"><span id="overall-level">1</span><small> / 5</small></strong><span class="stat-foot">Растёт с каждой победой</span></article>
+        <article class="stat-card"><div class="stat-icon">⌁</div><span class="stat-label">Активные дни</span><strong class="stat-value" id="sessions-count">—</strong><span class="stat-foot">История твоих занятий</span></article>
+      </section>
+
+      <section class="section-block progress-section">
+        <div class="section-top"><div><span class="eyebrow">ТВОЯ ДИНАМИКА</span><h2>Прогресс тренировок</h2></div><span class="section-note">Последние 7 дней</span></div>
+        <div class="progress-card"><div class="chart-heading"><span>Средний результат</span><span class="chart-unit">БАЛЛЫ / 100</span></div><div id="history-chart" class="history-chart"><p class="empty-chart">Сыграйте первый раунд, чтобы увидеть статистику</p></div></div>
+      </section>
+
+      <section class="section-block games-section">
+        <div class="section-top"><div><span class="eyebrow">ВЫБЕРИ СВОЙ ВЫЗОВ</span><h2>Тренируй разные навыки</h2></div><span class="section-note">03 направления</span></div>
+        <div class="games-grid">
+          <button class="game-tile game-memory" type="button" data-game="cards"><span class="game-topline"><span class="game-icon">▦</span><span class="game-arrow">↗</span></span><span class="game-kicker">01 / MEMORY</span><span class="tile-title">Memory Cards</span><span class="game-description">Запоминай расположение символов и находи пары.</span><span class="game-bottom"><span class="game-skill">ПАМЯТЬ</span><span id="level-badge-cards" class="tile-level">Ур. 1</span></span></button>
+          <button class="game-tile game-math" type="button" data-game="math"><span class="game-topline"><span class="game-icon">∑</span><span class="game-arrow">↗</span></span><span class="game-kicker">02 / MENTAL MATH</span><span class="tile-title">Mental Math</span><span class="game-description">Считай в уме, удерживай цепочку и ускоряйся.</span><span class="game-bottom"><span class="game-skill">МЫШЛЕНИЕ</span><span id="level-badge-math" class="tile-level">Ур. 1</span></span></button>
+          <button class="game-tile game-quests" type="button" data-game="quests"><span class="game-topline"><span class="game-icon">◇</span><span class="game-arrow">↗</span></span><span class="game-kicker">03 / BRAIN QUESTS</span><span class="tile-title">Brain Quests</span><span class="game-description">Решай логические задачи и находи нестандартные ответы.</span><span class="game-bottom"><span class="game-skill">ЛОГИКА</span><span id="level-badge-quests" class="tile-level">Ур. 1</span></span></button>
+        </div>
+      </section>
+      <footer class="site-footer"><span class="footer-brand">CEREBRO<span>.</span></span><span>Train your mind. Discover your potential.</span><span>BUILT FOR YOUR BRAIN <b>✳</b></span></footer>
+    </main>
+
+    <section id="screen-cards" class="screen game-screen" aria-label="Memory Cards">
+      <div class="game-screen-heading"><span class="eyebrow">01 / MEMORY TRAINING</span><h2>Memory <em>Cards</em></h2><p>Запомни символы, а затем найди все совпадающие пары.</p></div>
+      <div class="game-workspace"><div class="canvas-wrapper"><canvas id="cards-canvas" width="360" height="360"></canvas></div><aside class="game-side"><div class="game-side-label">ТЕКУЩАЯ ТРЕНИРОВКА</div><div id="cards-instruction" class="info-banner">Запомните расположение карточек</div><div class="status-banner"><div><span>ОШИБКИ</span><strong id="cards-errors">0</strong></div><div><span>ВРЕМЯ</span><strong id="cards-timer">00:00</strong></div></div><div class="side-tip">✳ <span>Сосредоточься на расположении и деталях — спокойный темп помогает запоминать.</span></div></aside></div>
+    </section>
+
+    <section id="screen-math" class="screen game-screen" aria-label="Mental Math">
+      <div class="game-screen-heading"><span class="eyebrow">02 / NUMBER TRAINING</span><h2>Mental <em>Math</em></h2><p>Удерживай числа в памяти и вычисляй итог без калькулятора.</p></div>
+      <div class="game-workspace"><div class="canvas-wrapper"><canvas id="math-canvas" width="360" height="260"></canvas></div><aside class="game-side"><div class="game-side-label">ТВОЙ ОТВЕТ</div><div id="math-input-area" class="math-controls hidden"><label for="math-answer-input" class="sr-only">Итоговый ответ</label><input id="math-answer-input" class="math-input" type="number" inputmode="numeric" placeholder="Введите число"/><button id="btn-math-submit" class="btn-primary" type="button">Проверить ответ <b>↗</b></button></div><div id="math-instruction" class="info-banner">Считайте действия в уме</div><div class="status-banner"><div><span>ОШИБКИ</span><strong id="math-errors">0</strong></div><div><span>ВРЕМЯ</span><strong id="math-timer">00:00</strong></div></div><div class="side-tip">∑ <span>Старайся не торопиться. Точность — основа скорости.</span></div></aside></div>
+    </section>
+
+    <section id="screen-quests" class="screen game-screen" aria-label="Brain Quests">
+      <div class="game-screen-heading"><span class="eyebrow">03 / LOGIC TRAINING</span><h2>Brain <em>Quests</em></h2><p>Включи логику, проанализируй условие и выбери верный ответ.</p></div>
+      <div class="quest-layout"><div class="quest-question-card"><span class="game-side-label">ЛОГИЧЕСКАЯ ЗАДАЧА</span><p id="quest-text" class="quest-text">Загрузка задачи...</p><div class="quest-decoration">THINK DIFFERENT <b>✳</b></div></div><div id="quest-options" class="quest-options"></div><div class="quest-meta"><div id="quest-instruction" class="info-banner">Выберите один правильный ответ</div><div class="status-banner"><div><span>ОШИБКИ</span><strong id="quest-errors">0</strong></div><div><span>ВРЕМЯ</span><strong id="quest-timer">00:00</strong></div></div></div></div>
+    </section>
+  </div>
+
+  <div id="help-modal" class="modal" style="display:none" role="dialog" aria-modal="true"><div class="modal-card"><div id="help-content" class="modal-body"></div><button id="btn-help-close" class="btn-primary btn-full" type="button">Понятно</button></div></div>
+  <div id="result-modal" class="modal" style="display:none" role="dialog" aria-modal="true"><div class="modal-card"><span class="eyebrow">TRAINING COMPLETE</span><h2 class="modal-heading">Раунд завершён!</h2><p id="result-score" class="result-score">Балл: 100 / 100</p><p id="result-message" class="modal-body"></p><div class="modal-actions"><button id="btn-next-round" class="btn-primary btn-full" type="button">Следующий раунд <b>↗</b></button><button id="btn-to-home" class="btn-secondary btn-full" type="button">На главную</button></div></div></div>
+  <script src="/static/js/app.js"></script><script src="/static/js/cards.js"></script><script src="/static/js/math.js"></script><script src="/static/js/quests.js"></script>
+</body></html>
